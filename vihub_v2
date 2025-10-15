@@ -1,0 +1,19 @@
+local ScreenGui = Instance.new("ScreenGui", game.Players.LocalPlayer:WaitForChild("PlayerGui"))
+local SelectButton = Instance.new("TextButton", ScreenGui)
+
+SelectButton.Size = UDim2.new(0, 200, 0, 50)
+SelectButton.Position = UDim2.new(0.5, -100, 0.5, -25)
+SelectButton.Text = "Select Middle Pet"
+SelectButton.BackgroundColor3 = Color3.fromRGB(80, 170, 255)
+SelectButton.TextColor3 = Color3.new(1, 1, 1)
+SelectButton.Font = Enum.Font.SourceSansBold
+SelectButton.TextSize = 20
+
+-- Example pet list for learning
+local pets = {"Cat", "Dog", "Bunny", "Dragon", "Fish"}
+
+SelectButton.MouseButton1Click:Connect(function()
+	local middleIndex = math.ceil(#pets / 2)
+	local selectedPet = pets[middleIndex]
+	print("You selected:", selectedPet)
+  end)
