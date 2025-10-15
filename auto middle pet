@@ -1,0 +1,9 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local event = ReplicatedStorage:WaitForChild("SelectPet")
+
+event.OnServerEvent:Connect(function(player, petName)
+	print(player.Name .. " selected pet: " .. tostring(petName))
+	-- Here you can run your equip logic, e.g.:
+	-- local pet = player.Pets:FindFirstChild(petName)
+	-- if pet then equipPet(player, pet) end
+end)
